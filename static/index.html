@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Three Men's Morris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./app.css" />
+    <style>
+      #configScreen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .config-card {
+        background: var(--card-bg, rgba(255,255,255,.06));
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        max-width: 500px;
+        width: 100%;
+      }
+      .config-card .config-title {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: .25rem;
+      }
+      .config-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        font-size: .78rem;
+        padding: .25rem .65rem;
+        border-radius: 999px;
+        font-weight: 600;
+      }
+      .config-status-badge.ok   { background: rgba(34,197,94,.18); color: #4ade80; }
+      .config-status-badge.warn { background: rgba(251,191,36,.15); color: #fbbf24; }
+      .config-status-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+      #configResetBtn { font-size: .75rem; padding: .2rem .6rem; border-radius: .5rem; opacity: .7; }
+      #configResetBtn:hover { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid app-shell px-3 px-lg-4 py-3 py-lg-4">
+
+      <!-- ══ SCHERMATA CONFIGURAZIONE ══════════════════════════════ -->
+      <section id="configScreen" style="display:none;">
+        <div class="config-card shadow-lg">
+          <p class="section-kicker mb-1">Configurazione backend</p>
+          <h1 class="config-title mb-1">Three Men's Morris</h1>
+          <p class="small text-secondary mb-4">
+            Inserisci l'URL del Codespace GitHub che esegue il backend, poi
+            registra un username per ottenere la tua API key automaticamente.
+          </p>
+
+          <div class="mb-3">
+            <label for="cfgBackendUrl" class="form-label mb-1">
+              URL Backend <span class="text-secondary">(Codespace, porta 3000)</span>
+            </label>
+            <input
+              id="cfgBackendUrl"
+              type="url"
+              class="form-control"
+              placeholder="https://xxxx-3000.app.github.dev"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="small text-secondary mt-1 mb-0">
+              Copia l'URL dalla scheda <em>Ports</em> del Codespace. Non aggiungere slash finale.
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="cfgUsername" class="form-label mb-1">Username</label>
+            <div class="input-group">
+              <input
+                id="cfgUsername"
+                type="text"
+                class="form-control"
+                placeholder="es. mario_rossi"
+                maxlength="32"
+              />
+              <button id="cfgRegisterBtn" class="btn btn-accent" type="button">
+                Registra &amp; Ottieni chiave
+              </button>
+            </div>
+            <p class="small text-secondary mt-1 mb-0">
+              Chiama <code>POST /auth/register</code> e salva l'<code>apiKey</code> automaticamente.
+            </p>
+          </div>
+
+          <details class="mb-3">
+            <summary class="small text-secondary" style="cursor:pointer;">
+              Ho già una API key – inseriscila manualmente
+            </summary>
+            <div class="mt-2">
+              <div class="input-group">
+                <input
+                  id="cfgManualKey"
+                  type="text"
+                  class="form-control form-control-sm"
+                  placeholder="Incolla qui la tua API key"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button id="cfgSaveKeyBtn" class="btn btn-outline-light btn-sm" type="button">
+                  Salva chiave
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <p id="cfgStatusMsg" class="small mb-3" style="min-height:1.25rem;"></p>
+
+          <div class="d-grid">
+            <button id="cfgProceedBtn" class="btn btn-accent btn-lg" type="button" disabled>
+              Vai al gioco →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ MENU PRINCIPALE ════════════════════════════════════════ -->
+      <section id="menuScreen" class="menu-screen" style="display:none;">
+        <div class="menu-card shadow-lg">
+          <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap gap-2">
+            <div>
+              <p class="section-kicker mb-1">Multiplayer online</p>
+              <h1 class="app-title mb-0">Three Men's Morris</h1>
+            </div>
+            <div class="d-flex flex-column align-items-end gap-1">
+              <span id="backendStatusBadge" class="config-status-badge warn">
+                <span class="dot"></span><span id="backendStatusText">Backend…</span>
+              </span>
+              <button id="configResetBtn" class="btn btn-outline-light btn-sm" type="button">
+                ⚙ Cambia backend
+              </button>
+            </div>
+          </div>
+
+          <p class="subtitle mb-3">Configura il tuo nome, guarda le partite pubbliche e poi entra in gioco.</p>
+
+          <div class="row g-3 text-start mt-1">
+            <div class="col-12 col-lg-6">
+              <label for="menuPlayerNameInput" class="form-label mb-1">Nome giocatore</label>
+              <div class="input-group">
+                <input
+                  id="menuPlayerNameInput"
+                  type="text"
+                  class="form-control"
+                  placeholder="Inserisci il tuo nome"
+                  maxlength="24"
+                />
+                <button id="savePlayerNameBtn" class="btn btn-outline-light" type="button" data-busy-lock="1">
+                  Salva
+                </button>
+              </div>
+              <p id="menuPlayerHint" class="small text-secondary mt-2 mb-0"></p>
+
+              <div class="mt-3">
+                <label for="menuTokenSkinTypeSelect" class="form-label mb-1">Skin pedina</label>
+                <div class="row g-2">
+                  <div class="col-12 col-sm-5">
+                    <select id="menuTokenSkinTypeSelect" class="form-select form-select-sm">
+                      <option value="letter">Lettera</option>
+                      <option value="emoji">Emoji</option>
+                      <option value="image">Immagine</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-sm-7" id="menuTokenSkinTextValueCol">
+                    <input
+                      id="menuTokenSkinValueInput"
+                      type="text"
+                      class="form-control form-control-sm"
+                      placeholder="Es: X"
+                      maxlength="280"
+                    />
+                  </div>
+                  <div class="col-12 d-none" id="menuTokenSkinImageCol">
+                    <select id="menuTokenSkinImageSelect" class="form-select form-select-sm" aria-label="Scegli immagine skin"></select>
+                    <div class="token-skin-preview mt-2">
+                      <img
+                        id="menuTokenSkinImagePreview"
+                        class="token-skin-preview-img"
+                        alt="Anteprima skin"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <p class="small text-secondary mt-2 mb-0">Scegli cosa mostrare sulla tua pedina in partita.</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <label for="newPublicGameNameInput" class="form-label mb-1">Nuova partita pubblica</label>
+              <div class="input-group">
+                <input
+                  id="newPublicGameNameInput"
+                  type="text"
+                  class="form-control"
+                  placeholder="Nome partita"
+                  maxlength="48"
+                />
+                <button id="createPublicGameBtn" class="btn btn-accent" type="button" data-busy-lock="1">
+                  Crea
+                </button>
+              </div>
+              <p class="small text-secondary mt-2 mb-0">Dopo la creazione la trovi nella lista pubblica.</p>
+            </div>
+
+            <div class="col-12">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h3 class="panel-title mb-0">Partite pubbliche</h3>
+                <button id="refreshPublicGamesBtn" class="btn btn-outline-light btn-sm" type="button" data-busy-lock="1">
+                  Aggiorna
+                </button>
+              </div>
+              <ul id="publicGamesList" class="list-group players-list mb-0">
+                <li class="list-group-item bg-transparent text-secondary border-secondary-subtle">Caricamento partite...</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <a id="playMatchBtn" class="btn btn-accent btn-lg" href="./game.html">Gioca una partita (automatico)</a>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">Se non trova lobby in attesa, il matchmaking ne crea una e resta in attesa di un avversario.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="./menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,749 @@
+:root {
+  --bg-1: #17314a;
+  --bg-2: #0f2033;
+  --panel: rgba(18, 34, 50, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --line: #ecf2ff;
+  --text: #f7fbff;
+  --muted: #bed0e6;
+  --accent: #f9b233;
+  --accent-hover: #ffa31a;
+  --token-a: #8be9fd;
+  --token-b: #ff9e80;
+  --token-a-edge: #3da8be;
+  --token-b-edge: #d96a4f;
+  --node-empty: #ecddb6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(74, 115, 162, 0.55), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(253, 185, 78, 0.2), transparent 35%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 70%);
+  color: var(--text);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  margin: 0;
+  min-height: 100dvh;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  max-width: 1400px;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+  padding-left: max(0.75rem, env(safe-area-inset-left)) !important;
+  padding-right: max(0.75rem, env(safe-area-inset-right)) !important;
+  padding-top: max(0.75rem, env(safe-area-inset-top)) !important;
+}
+
+.menu-screen {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: min(82vh, 760px);
+}
+
+.menu-card {
+  backdrop-filter: blur(8px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  max-width: min(92vw, 760px);
+  padding: clamp(1.2rem, 4vw, 2.2rem);
+  text-align: center;
+  width: 100%;
+}
+
+.section-kicker {
+  color: var(--muted);
+  font-family: Rajdhani, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.app-title {
+  color: #ffffff;
+  font-family: Rajdhani, sans-serif;
+  font-size: clamp(2rem, 7vw, 3.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.panel-card,
+.board-card {
+  backdrop-filter: blur(8px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.mini-hint,
+.text-secondary,
+#boardHint,
+#selectedGameMeta {
+  color: var(--muted) !important;
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: transparent;
+  color: #182235;
+  font-weight: 700;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background: var(--accent-hover);
+  border-color: transparent;
+  color: #101b2c;
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ebf2ff;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.78);
+  color: #ffffff;
+}
+
+.btn,
+.form-control,
+.form-select {
+  min-height: 44px;
+}
+
+.btn,
+.node {
+  touch-action: manipulation;
+}
+
+.btn-sm {
+  min-height: 40px;
+}
+
+.badge.text-bg-secondary {
+  background: rgba(118, 142, 172, 0.76) !important;
+}
+
+#timerBadge.time-warning {
+  background: rgba(244, 115, 115, 0.92) !important;
+}
+
+.players-list,
+.moves-list {
+  max-height: 250px;
+  overflow: auto;
+}
+
+.players-list .list-group-item {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e8f0ff;
+}
+
+.moves-list {
+  color: #e8f0ff;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.moves-list li {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  margin-bottom: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+/* Chat styles (global) */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-list {
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.95rem;
+}
+
+.chat-msg {
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.chat-msg .chat-bubble {
+  max-width: 78%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.chat-msg.me {
+  justify-content: flex-end;
+}
+
+.chat-msg.me .chat-bubble {
+  background: linear-gradient(135deg, rgba(249,178,51,0.95), rgba(255,221,134,0.95));
+  color: #102036;
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+.chat-msg.other {
+  justify-content: flex-start;
+}
+
+.chat-msg.pending .chat-bubble {
+  opacity: 0.95;
+  filter: saturate(0.98);
+}
+
+.chat-msg.failed .chat-bubble {
+  outline: 1px solid rgba(244,115,115,0.18);
+  box-shadow: 0 4px 8px rgba(244,115,115,0.04);
+}
+
+.chat-actions {
+  margin-top: 6px;
+}
+
+.chat-retry {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+}
+
+.chat-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.chat-time {
+  color: rgba(255,255,255,0.46);
+  font-size: 0.72rem;
+  margin-left: 6px;
+}
+
+.chat-text {
+  color: #e8f0ff;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.chat-list::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+}
+
+/* moving token animation */
+.moving-token {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moving-token-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+.moving-token-shape {
+  stroke: #12233a;
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.moving-token-letter {
+  font-family: Rajdhani, sans-serif;
+  font-weight: 700;
+  fill: #102036;
+  font-size: 46px;
+}
+
+.moving-token-image {
+  opacity: 1;
+}
+
+.moving-token .node-point {
+  /* Fallback shape if clip-path isn't supported: never show a square */
+  border-radius: 50%;
+  -webkit-clip-path: polygon(50% 0, 100% 36%, 82% 100%, 18% 100%, 0 36%);
+  clip-path: polygon(50% 0, 100% 36%, 82% 100%, 18% 100%, 0 36%);
+  /* box-shadow stays rectangular even with clip-path in many browsers */
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+  height: 100%;
+  width: 100%;
+}
+
+/* Ensure moving token color is applied to the pentagon (not the container div) */
+.moving-token.token-a,
+.moving-token.token-b {
+  background: transparent;
+}
+
+.moving-token.token-a .node-point {
+  background: var(--token-a);
+}
+
+.moving-token.token-b .node-point {
+  background: var(--token-b);
+}
+
+/* SVG fill for tokens (moving + placed on board) */
+.token-a .moving-token-shape {
+  fill: var(--token-a);
+  stroke: var(--token-a-edge);
+}
+
+.token-b .moving-token-shape {
+  fill: var(--token-b);
+  stroke: var(--token-b-edge);
+}
+
+/* Image skins: fill is provided by the image; keep only the outline on top */
+.moving-token-shape.is-image {
+  fill: none;
+}
+
+/* Image skins: base polygon should not draw a second stroke */
+.moving-token-shape.moving-token-base {
+  stroke: none;
+}
+
+.token-skin-preview {
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.token-skin-preview-img {
+  display: block;
+  max-height: 170px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.board-stage {
+  aspect-ratio: 1 / 1;
+  max-width: 660px;
+  min-height: 300px;
+  position: relative;
+  transition: filter 200ms ease, transform 200ms ease;
+  width: min(88vw, 660px);
+}
+
+.board-stage.winner-glow {
+  animation: boardWinPulse 1300ms ease-in-out 2;
+}
+
+.board-lines {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.board-lines line {
+  stroke: var(--line);
+  stroke-linecap: round;
+  stroke-width: 1.15;
+}
+
+.nodes-layer {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.node {
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  height: 13%;
+  justify-content: center;
+  left: calc(var(--x) * 1%);
+  padding: 0;
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  transform: translate(-50%, -50%);
+  width: 13%;
+}
+
+.node[disabled] {
+  cursor: default;
+}
+
+.node-point {
+  align-items: center;
+  background: var(--node-empty);
+  border: 2px solid #12233a;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.38);
+  color: #112033;
+  display: inline-flex;
+  font-family: Rajdhani, sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 700;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.token-preview {
+  border-radius: 0;
+  -webkit-clip-path: polygon(50% 0, 100% 36%, 82% 100%, 18% 100%, 0 36%);
+  clip-path: polygon(50% 0, 100% 36%, 82% 100%, 18% 100%, 0 36%);
+  /* Avoid square shadow artifacts on clipped tokens */
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+/* Ensure preview images cover the pentagon */
+.token-preview {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Occupied nodes use SVG tokens (same as moving token), so don't paint the circular node-point */
+.node.occupied .node-point {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  clip-path: none;
+  -webkit-clip-path: none;
+  box-shadow: none;
+  filter: none;
+}
+
+
+.token-preview.token-a {
+  background: var(--token-a);
+}
+
+
+.token-preview.token-b {
+  background: var(--token-b);
+}
+
+/* Keep highlights for occupied tokens without square box-shadows */
+.node.occupied.can-select .node-point {
+  box-shadow: none;
+  filter:
+    drop-shadow(0 0 10px rgba(249, 178, 51, 0.7))
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+.node.occupied.selected .node-point {
+  box-shadow: none;
+  filter:
+    drop-shadow(0 0 12px rgba(249, 178, 51, 0.95))
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+.node.can-select .node-point {
+  box-shadow: 0 0 0 3px rgba(249, 178, 51, 0.7), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.node.selected .node-point {
+  box-shadow: 0 0 0 4px rgba(249, 178, 51, 0.95), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.node.target .node-point {
+  box-shadow: 0 0 0 3px rgba(132, 239, 196, 0.9), 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.token-preview {
+  align-items: center;
+  color: #102036;
+  display: inline-flex;
+  font-family: Rajdhani, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.victory-fx {
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 1200;
+}
+
+.victory-fx.hidden {
+  display: none;
+}
+
+.victory-banner {
+  background: linear-gradient(135deg, rgba(249, 178, 51, 0.95), rgba(255, 221, 134, 0.95));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+  color: #102036;
+  font-family: Rajdhani, sans-serif;
+  font-size: clamp(1.2rem, 3.6vw, 2rem);
+  font-weight: 700;
+  left: 50%;
+  letter-spacing: 0.04em;
+  max-width: min(90vw, 760px);
+  padding: 0.55rem 1rem;
+  position: fixed;
+  text-align: center;
+  top: 10vh;
+  transform: translateX(-50%);
+  animation: victoryBannerIn 380ms ease-out;
+}
+
+.confetti-layer {
+  inset: 0;
+  overflow: hidden;
+  position: fixed;
+}
+
+.confetti-piece {
+  animation: confettiFall var(--dur, 2200ms) linear forwards;
+  background: var(--color, #ffffff);
+  border-radius: 2px;
+  height: var(--h, 12px);
+  left: var(--x, 50%);
+  opacity: 0.95;
+  position: absolute;
+  top: -2rem;
+  transform: rotate(var(--rot, 0deg));
+  width: var(--w, 8px);
+}
+
+.toast {
+  background: rgba(8, 16, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  color: #ffffff;
+  left: 50%;
+  max-width: min(92vw, 560px);
+  padding: 0.82rem 0.94rem;
+  position: fixed;
+  transform: translate(-50%, 0);
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 1000;
+}
+
+.toast.success {
+  border-color: rgba(115, 234, 183, 0.9);
+}
+
+.toast.error {
+  border-color: rgba(244, 115, 115, 0.95);
+}
+
+.toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+}
+
+@keyframes boardWinPulse {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(249, 178, 51, 0));
+    transform: scale(1);
+  }
+
+  45% {
+    filter: drop-shadow(0 0 26px rgba(249, 178, 51, 0.72));
+    transform: scale(1.014);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0 rgba(249, 178, 51, 0));
+    transform: scale(1);
+  }
+}
+
+@keyframes victoryBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-24px) scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: translate3d(var(--tx, 0px), 110vh, 0) rotate(760deg);
+  }
+}
+
+@media (max-width: 992px) {
+  .board-stage {
+    width: min(92vw, 620px);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-card {
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .board-stage {
+    width: min(96vw, 560px);
+  }
+
+  .players-list,
+  .moves-list {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-screen {
+    align-items: stretch;
+    min-height: auto;
+  }
+
+  .menu-card {
+    max-width: 100%;
+  }
+
+  .input-group {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .input-group > .form-control {
+    border-radius: 0.5rem !important;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .input-group > .btn {
+    border-radius: 0.5rem !important;
+    width: 100%;
+  }
+
+  .board-stage {
+    min-height: 260px;
+    width: min(calc(100vw - 1.25rem), 520px);
+  }
+
+  .board-lines line {
+    stroke-width: 1.35;
+  }
+
+  .node {
+    height: 14.5%;
+    width: 14.5%;
+  }
+
+  .players-list,
+  .moves-list {
+    max-height: 170px;
+  }
+
+  /* Chat styles */
+  .chat-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .chat-list {
+    max-height: 160px;
+    overflow: auto;
+    padding: 8px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.95rem;
+  }
+
+  .chat-msg {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed rgba(255,255,255,0.03);
+  }
+
+  .chat-meta {
+    color: var(--muted);
+    font-size: 0.78rem;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .chat-time {
+    color: rgba(255,255,255,0.46);
+    font-size: 0.72rem;
+    margin-left: 6px;
+  }
+
+  .chat-text {
+    color: #e8f0ff;
+    margin-top: 4px;
+    white-space: pre-wrap;
+  }
+
+  .toast {
+    font-size: 0.95rem;
+    padding: 0.75rem 0.82rem;
+  }
+
+  .victory-banner {
+    font-size: clamp(1rem, 5.4vw, 1.4rem);
+    top: calc(1rem + env(safe-area-inset-top));
+  }
+}

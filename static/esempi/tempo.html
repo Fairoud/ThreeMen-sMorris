@@ -1,0 +1,20 @@
+<div id="qui"></div>
+<script>
+    alert(localStorage.getItem("id"));
+    let n=1;
+    function fai(){
+        
+        document.querySelector("#qui").innerHTML+=n; //# è l'equivalente di Id
+        n++;
+        if(n<10){
+            setTimeout(fai,1000);
+        }
+    }
+    const tempo=setTimeout(fai,1000);
+    clearTimeout(tempo);
+    setTimeout(fai,1000);
+    //setInterval(fai,1000);
+    /*setInterval(() => {
+
+    }, 10000);*/
+</script>
